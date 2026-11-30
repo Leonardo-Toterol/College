@@ -1,8 +1,6 @@
+import java.sql.Array;
 import java.sql.SQLOutput;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Scanner;
-import java.util.Set;
+import java.util.*;
 
 
 public class Exercicios {
@@ -128,5 +126,77 @@ public class Exercicios {
         dicionario.remove("casa");
 
         System.out.println("Há " + (cont-1) + " palavras cadastradas.");
+    }
+
+    public static void exercicio5(){
+
+        Scanner scanner = new Scanner(System.in);
+
+        Map<String, Set<String>> eventos = new HashMap<>();
+
+        eventos.put("Balonismo", new HashSet<>());
+        eventos.put("Olimpiada", new HashSet<>());
+
+        eventos.get("Balonismo").add("Leonardo");
+        eventos.get("Balonismo").add("Lucas");
+        eventos.get("Olimpiada").add("Leonardo");
+
+
+        int cont = 0;
+
+        for (String pessoa : eventos.keySet()){
+            System.out.println(pessoa + " " + eventos.get(pessoa));
+        }
+
+        Map<String, Integer> inscricoes = new HashMap<>();
+
+        for (Set<String> participantes : eventos.values()) {
+            for (String participante : participantes) {
+                inscricoes.put(participante, inscricoes.getOrDefault(participante, 0) + 1);
+            }
+        }
+
+        for (String participante : inscricoes.keySet()) {
+            System.out.println(participante + " está inscrito em "
+                    + inscricoes.get(participante) + " eventos.");
+        }
+    }
+
+    public static void exercicio6(){
+
+        HashMap<Integer, String> estoque = new HashMap<>();
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Qual o nome do produto? ");
+        String produto = scanner.nextLine();
+
+        System.out.println("Qual o código dele? ");
+        int codigo = scanner.nextInt();
+
+        estoque.put(codigo, produto);
+        estoque.put(2, "Arroz");
+        estoque.put(3, "Banana");
+
+        scanner.nextLine();
+        System.out.println("Qual produto quer consultar? ");
+        String produto2 = scanner.nextLine();
+
+        if (estoque.containsValue(produto2)){
+            System.out.println("Tem");
+        }
+        else {
+            System.out.println("Não tem");
+        }
+
+        System.out.println("Qual código quer remover? ");
+        int codigo2 = scanner.nextInt();
+
+        estoque.remove(codigo2);
+        estoque.put(2, "Maça");
+
+        for (int produto3 : estoque.keySet()){
+            System.out.println(estoque.get(produto3));
+        }
     }
 }

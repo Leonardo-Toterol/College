@@ -4,7 +4,7 @@ public class Main {
 
     public static void main(String[] args){
 
-        Exercicios.exercicio4();
+        Exercicios.exercicio6();
     }
 
 }
