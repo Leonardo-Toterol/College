@@ -1,4 +1,5 @@
 import java.sql.SQLOutput;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Scanner;
 import java.util.Set;
@@ -63,5 +64,69 @@ public class Exercicios {
         }
 
         System.out.println("Total de palavras: " + listaPalavras.size());
+    }
+
+    public static void exercicio3(){
+
+        HashMap<String, String> agenda = new HashMap<>();
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Qual o nome? ");
+        String nome = scanner.nextLine();
+
+        System.out.println("Qual o telefone? ");
+        String telefone = scanner.nextLine();
+
+        agenda.put(nome, telefone);
+
+        agenda.put("Roberto", "123456");
+        agenda.put("Rafael", "1234");
+
+        System.out.println("Telefone: " + agenda.get(nome));
+
+        agenda.put(nome, "12345");
+
+        agenda.remove(nome);
+
+        int cont = 0;
+
+        for (String contato : agenda.keySet()){
+            System.out.println(contato + " " + agenda.get(contato));
+            cont++;
+        }
+        System.out.println("Há " + cont + " contatos cadastrados.");
+
+    }
+
+    public static void exercicio4(){
+
+        HashMap<String, String> dicionario = new HashMap<>();
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Qual a palavra?");
+        String palavra = scanner.nextLine();
+
+        System.out.println("Qual a tradução? ");
+        String traducao = scanner.nextLine();
+
+        dicionario.put(palavra,traducao);
+
+        System.out.println(dicionario.get("casa"));
+
+        dicionario.put("banco", "bank");
+        dicionario.put("aviao", "plane");
+
+        int cont = 0;
+
+        for (String palavras : dicionario.keySet()){
+            System.out.println(palavras + " " + dicionario.get(palavras));
+            cont++;
+        }
+
+        dicionario.remove("casa");
+
+        System.out.println("Há " + (cont-1) + " palavras cadastradas.");
     }
 }
