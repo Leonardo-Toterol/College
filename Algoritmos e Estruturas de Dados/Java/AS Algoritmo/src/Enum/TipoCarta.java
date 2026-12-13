@@ -1,0 +1,14 @@
+package Enum;
+
+public enum TipoCarta {
+
+    RECEBER,
+    RECEBER_DE_JOGADOR,
+    AVANCAR,
+    AVANCAR_ATE_INICIO,
+    RETROCEDER,
+    PAGAR,
+    PAGAR_PARA_JOGADOR,
+    PAGAR_PERCENTUAL_PATRIMONIO
+}
+
