@@ -39,7 +39,7 @@ clubesJogador.add(indice, clube);
 *Screenshot S1b - Cadastro Jogador*
 
 
-Clubes também são salvas na classe partida, cada jogador também mantém uma lista dos clubes que possui, organizada pelo valor original, do menor para o maior.
+Clubes também são salvos na classe partida, cada jogador também mantém uma lista dos clubes que possui, organizada pelo valor original, do menor para o maior.
 
 while (indice < clubesJogador.size()
 && clubesJogador.get(indice).getValor() <= clube.getValor()) {
@@ -47,7 +47,7 @@ indice++;
 }
 clubesJogador.add(indice, clube);
 
-![Cadastro_Clube_1.jpeg](ScreenCshots/Cadastro%20Clube%201.jpeg)
+![Cadastro_Clube_1.jpeg](Screenshots/Cadastro%20Clube%201.jpeg)
 *Screenshot S2a - Cadastro Clube*
 ![adastro_Clube_2.jpeg](Screenshots/Cadastro%20Clube%202.jpeg)
 *Screenshot S2b - Cadastro Clube*
